@@ -1,0 +1,56 @@
+/* Centrer la zone principale horizontalement (source : cours CSS page 58) */
+main {
+    width: 60%;
+    margin: 0 auto;
+    border: 1px solid lightgray;
+    padding: 10px;
+}
+
+/* Bordures du tableau, fusionnées en une seule (source : cours CSS page 49) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Bordure fine et espacement des cellules (source : cours CSS pages 48 et 53) */
+th, td {
+    border: 1px solid lightgray;
+    padding: 8px;
+}
+
+/* En-tête bleu avec texte blanc (source : cours CSS pages 33 et 34) */
+th {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* Pied du tableau : "lignes" à gauche, "total" à droite avec Flexbox (source : cours CSS pages 93 et 94) */
+#pied {
+    display: flex;
+    justify-content: space-between;
+    background-color: #eeeeee;
+    padding: 8px;
+}
+
+/* Barre des boutons alignée à droite (source : cours CSS pages 94 et 95) */
+#boutons {
+    display: flex;
+    justify-content: end;
+    gap: 5px;
+    padding-top: 10px;
+}
+
+/* Liens affichés comme des boutons, sélection par classe (source : cours CSS pages 27, 38, 41 et 63) */
+.btn {
+    display: inline-block;
+    padding: 5px 8px;
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+/* Couleur de chaque bouton, sélection par id (source : cours CSS page 25) */
+#btn_console   { background-color: darkgoldenrod; }
+#btn_supprimer { background-color: red; }
+#btn_modifier  { background-color: black; }
+#btn_ajouter   { background-color: green; }
