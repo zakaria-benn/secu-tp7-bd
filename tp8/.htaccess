@@ -1,0 +1,7 @@
+# Fichier de configuration Apache pour la réécriture d'URL (source : cours AJAX page 124)
+# /monProjet/ du cours est remplacé par le chemin de ce dossier dans htdocs
+RewriteEngine On
+RewriteBase /secu-tp7-bd/tp8/
+
+# Rediriger toutes les requêtes api/persons vers personsRouteur.php (source : cours AJAX page 124)
+RewriteRule ^api/persons(/.*)?$ personsRouteur.php [L]

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- Encodage, titre et feuille de style externe (source : cours HTML page 130, cours CSS page 21) -->
+        <meta charset="UTF-8">
+        <title>Gestion Persons - AJAX</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <!-- Conteneur sémantique du contenu principal (source : cours HTML page 125) -->
+        <main>
+            <!-- Tableau avec thead et tbody : les lignes sont ajoutées par AJAX (source : cours HTML page 118, cours AJAX page 80) -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody_persons">
+                </tbody>
+            </table>
+
+            <!-- Pied du tableau : nombre de lignes et total des points (source : TP7 page 43) -->
+            <div id="pied">
+                <span id="nb_lignes">0 ligne(s)</span>
+                <span id="total_points">Total point(s)= 0</span>
+            </div>
+
+            <!-- Boutons qui appellent des fonctions JavaScript au clic, sans changer de page (source : cours AJAX pages 70 et 71) -->
+            <div id="boutons">
+                <button class="btn" id="btn_actualiser" onclick="actualiser()">Actualiser</button>
+                <button class="btn" id="btn_console" onclick="afficher('bloc_console')">Console Tableau</button>
+                <button class="btn" id="btn_supprimer" onclick="afficher('bloc_delete')">Supprimer</button>
+                <button class="btn" id="btn_modifier" onclick="afficher('bloc_update')">Modifier</button>
+                <button class="btn" id="btn_ajouter" onclick="afficher('bloc_add')">Ajouter</button>
+            </div>
+
+            <!-- Les formulaires du TP7 sont dans la même page, cachés au départ avec display none (source : cours CSS page 62) -->
+            <div class="bloc" id="bloc_add">
+                <label>Nom:</label>
+                <input type="text" name="valNom" id="form_nom"/><br/>
+                <label>Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom"/><br/>
+                <label>Points:</label>
+                <input type="text" name="valPoints" id="form_points"/><br/>
+                <button onclick="doAdd()">Insérer</button>
+                <button onclick="cacher()">Annuler</button>
+            </div>
+
+            <div class="bloc" id="bloc_update">
+                <label>id:</label>
+                <input type="text" name="valId" id="form_update_id"/><br/>
+                <label>Nom:</label>
+                <input type="text" name="valNom" id="form_update_nom"/><br/>
+                <label>Prénom:</label>
+                <input type="text" name="valPrenom" id="form_update_prenom"/><br/>
+                <label>Points:</label>
+                <input type="text" name="valPoints" id="form_update_points"/><br/>
+                <button onclick="doUpdate()">Edit</button>
+                <button onclick="cacher()">Annuler</button>
+            </div>
+
+            <div class="bloc" id="bloc_delete">
+                <label>id:</label>
+                <input type="text" name="valId" id="form_delete_id"/><br/>
+                <button onclick="doDelete()">Supprimer</button>
+                <button onclick="cacher()">Annuler</button>
+            </div>
+
+            <!-- Console Tableau : les données brutes en JSON (source : cours AJAX page 62) -->
+            <div class="bloc" id="bloc_console">
+                <pre id="texte_json"></pre>
+                <button onclick="cacher()">Retour</button>
+            </div>
+        </main>
+
+        <!-- Le script est dans un fichier séparé script.js (source : cours JavaScript page 24, Méthode 3) -->
+        <script src="script.js"></script>
+    </body>
+</html>
